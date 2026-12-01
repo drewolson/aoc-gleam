@@ -1,4 +1,3 @@
-import aoc/util/li
 import aoc/util/re
 import aoc/util/str
 import gleam/dict.{type Dict}
@@ -64,12 +63,12 @@ pub fn part1(input: String) -> Int {
   input
   |> str.lines
   |> list.filter_map(to_digit)
-  |> li.sum
+  |> int.sum
 }
 
 pub fn part2(input: String) -> Int {
   input
   |> str.lines
   |> list.filter_map(to_digit2)
-  |> li.sum
+  |> int.sum
 }

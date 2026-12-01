@@ -1,4 +1,3 @@
-import aoc/util/li
 import aoc/util/str
 import gleam/int
 import gleam/list
@@ -25,7 +24,7 @@ pub fn part1(input: String) -> Int {
   |> list.map(fn(l) {
     l |> string.split(on: " ") |> list.filter_map(int.parse) |> next_val
   })
-  |> li.sum
+  |> int.sum
 }
 
 pub fn part2(input: String) -> Int {
@@ -38,5 +37,5 @@ pub fn part2(input: String) -> Int {
     |> list.reverse
     |> next_val
   })
-  |> li.sum
+  |> int.sum
 }

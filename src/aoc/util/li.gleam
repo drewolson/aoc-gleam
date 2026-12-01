@@ -3,10 +3,6 @@ import gleam/function
 import gleam/int
 import gleam/list
 
-pub fn sum(list: List(Int)) -> Int {
-  list.fold(list, 0, fn(sum, i) { sum + i })
-}
-
 pub fn counts(list: List(a)) -> Dict(a, Int) {
   list
   |> list.group(function.identity)

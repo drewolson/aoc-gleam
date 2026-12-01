@@ -1,5 +1,5 @@
-import aoc/util/li
 import aoc/util/parser.{type Parser}
+import gleam/int
 import gleam/list
 import pears/chars
 import pears/combinators
@@ -56,7 +56,7 @@ pub fn part1(input: String) -> Int {
   input
   |> parser.go(configs_p())
   |> list.filter_map(token_count)
-  |> li.sum
+  |> int.sum
 }
 
 pub fn part2(input: String) -> Int {
@@ -66,5 +66,5 @@ pub fn part2(input: String) -> Int {
     #(c.0, c.1, #(c.2.0 + 10_000_000_000_000, c.2.1 + 10_000_000_000_000))
   })
   |> list.filter_map(token_count)
-  |> li.sum
+  |> int.sum
 }

@@ -1,4 +1,3 @@
-import aoc/util/li
 import aoc/util/str
 import gleam/dict.{type Dict}
 import gleam/function
@@ -81,7 +80,7 @@ fn solve(input: String, f: fn(List(Coord)) -> List(Coord)) -> Int {
 
   heads
   |> list.map(fn(head) { score(grid, f, [head], 0) })
-  |> li.sum
+  |> int.sum
 }
 
 pub fn part1(input: String) -> Int {

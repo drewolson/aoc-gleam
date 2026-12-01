@@ -84,7 +84,7 @@ pub fn part1(input: String) -> Int {
   |> parse
   |> tilt
   |> list.map(load)
-  |> li.sum
+  |> int.sum
 }
 
 pub fn part2(input: String) -> Int {
@@ -93,5 +93,5 @@ pub fn part2(input: String) -> Int {
   |> run_cycles(1_000_000_000)
   |> s.eval(dict.new())
   |> list.map(load)
-  |> li.sum
+  |> int.sum
 }

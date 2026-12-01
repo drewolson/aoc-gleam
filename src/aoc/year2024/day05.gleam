@@ -1,6 +1,6 @@
-import aoc/util/li
 import aoc/util/parser.{type Parser}
 import gleam/dict.{type Dict}
+import gleam/int
 import gleam/list
 import gleam/option.{None, Some}
 import gleam/result
@@ -112,7 +112,7 @@ pub fn part1(input: String) -> Int {
   updates
   |> list.filter(valid(reqs, _))
   |> list.map(find_middle)
-  |> li.sum
+  |> int.sum
 }
 
 pub fn part2(input: String) -> Int {
@@ -124,5 +124,5 @@ pub fn part2(input: String) -> Int {
   |> list.map(fn(u) {
     u |> reorder(reqs, set.from_list(u), set.new(), []) |> find_middle
   })
-  |> li.sum
+  |> int.sum
 }
