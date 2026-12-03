@@ -51,7 +51,8 @@ fn solve(input: String, rotate: Bool) -> Int {
   grid
   |> dict.filter(fn(_, v) { v == "#" })
   |> dict.keys
-  |> list.fold(0, fn(count, c) { count + squares(grid, size + 1, c, rotate) })
+  |> list.map(fn(c) { squares(grid, size + 1, c, rotate) })
+  |> int.sum
 }
 
 pub fn part1(input: String) -> Int {
