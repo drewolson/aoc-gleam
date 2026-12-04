@@ -31,7 +31,12 @@ fn squares(grid: Grid, size: Int, c: Coord, rotate: Bool) -> Int {
   int.range(1, size - int.max(x, y), 0, fn(count, i) {
     int.range(0, r_max, count, fn(count, r) {
       let b =
-        [#(x, y), #(x + i, y - r), #(x + r, y + i), #(x + i + r, y + i - r)]
+        [
+          #(x, y),
+          #(x + i, y - r),
+          #(x + r, y + i),
+          #(x + i + r, y + i - r),
+        ]
         |> list.map(fn(coord) { dict.get(grid, coord) })
         |> list.all(fn(v) { v == Ok("#") })
 
