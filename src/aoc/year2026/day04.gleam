@@ -14,7 +14,7 @@ fn match_chunk(
     [x, ..xs], [y, ..ys] if y == "?" -> match_chunk(xs, ys, list.prepend(acc, x))
     [x, ..xs], [y, ..ys] if x == y -> match_chunk(xs, ys, list.prepend(acc, x))
     [x, ..], [y, ..] if x != y -> #(False, pattern)
-    _, _ -> #(True, list.append(list.reverse(acc), pattern))
+    _, _ -> #(True, list.reverse(acc))
   }
 }
 
