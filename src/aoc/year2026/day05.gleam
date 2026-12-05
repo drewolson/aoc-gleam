@@ -1,7 +1,7 @@
 import aoc/util/parser.{type Parser}
+import aoc/util/results
 import gleam/int
 import gleam/list
-import gleam/result
 import gleam/set.{type Set}
 import gleam/string
 import pears/chars as ch
@@ -84,9 +84,9 @@ fn press_button(button: Button, i: Int) -> Int {
       let a_s = int.to_string(a)
       let b_s = int.to_string(b)
       let i_s = int.to_string(i)
-      string.replace(i_s, a_s, b_s) |> int.parse |> result.unwrap(-1)
+      string.replace(i_s, a_s, b_s) |> int.parse |> results.assert_ok
     }
-    Oct -> i |> int.to_base8 |> int.parse |> result.unwrap(-1)
+    Oct -> i |> int.to_base8 |> int.parse |> results.assert_ok
     Bksp -> {
       let digits =
         i |> int.to_string |> string.split("") |> list.reverse |> list.drop(1)
@@ -97,7 +97,7 @@ fn press_button(button: Button, i: Int) -> Int {
           |> list.reverse
           |> string.join("")
           |> int.parse
-          |> result.unwrap(-1)
+          |> results.assert_ok
       }
     }
   }
