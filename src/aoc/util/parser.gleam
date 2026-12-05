@@ -1,3 +1,4 @@
+import aoc/util/results
 import pears
 import pears/chars
 import pears/combinators
@@ -28,6 +29,7 @@ pub fn go(str: String, p: Parser(a)) -> a {
 }
 
 pub fn go_all(str: String, p: Parser(a)) -> a {
-  let assert Ok(value) = pears.parse_string_all(str, p)
-  value
+  str
+  |> pears.parse_string_all(p)
+  |> results.assert_ok
 }
