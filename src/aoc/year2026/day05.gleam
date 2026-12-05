@@ -1,6 +1,4 @@
-import aoc/util/cache.{type Cache}
 import aoc/util/parser.{type Parser}
-import aoc/util/state as s
 import gleam/int
 import gleam/list
 import gleam/set.{type Set}
@@ -106,25 +104,29 @@ fn press_button(button: Button, i: Int) -> Int {
   }
 }
 
-fn press_buttons(
+fn press_buttons1(
   buttons: List(Button),
-  value: Int,
-  n: Int,
-) -> Cache(#(Int, Int), Set(Int)) {
-  use <- cache.get_or(#(value, n))
-  case n {
-    0 -> s.return(set.new())
-    n -> {
-      buttons
-      |> list.fold(s.return(set.from_list([value])), fn(acc, b) {
-        let next = press_button(b, value)
-        use values <- s.do(press_buttons(buttons, next, n - 1))
-        use curr <- s.do(acc)
-        curr
-        |> set.union(set.from_list([next]))
-        |> set.union(values)
-        |> s.return
-      })
+  nodes: List(#(Int, Int)),
+  visited: Set(Int),
+) -> Set(Int) {
+  case nodes {
+    [] -> visited
+    [h, ..t] -> {
+      let #(n, c) = h
+      case set.contains(visited, n), c < 0 {
+        True, _ -> press_buttons1(buttons, t, visited)
+        False, True -> press_buttons1(buttons, t, visited)
+        False, False -> {
+          let visited = set.insert(visited, n)
+          let next =
+            buttons
+            |> list.map(fn(b) { press_button(b, n) })
+            |> list.filter(fn(n) { !set.contains(visited, n) })
+            |> list.map(fn(n) { #(n, c - 1) })
+
+          press_buttons1(buttons, list.append(nodes, next), visited)
+        }
+      }
     }
   }
 }
@@ -157,8 +159,7 @@ pub fn part1(input: String) -> Int {
   input
   |> string.trim
   |> parse
-  |> press_buttons(0, 3)
-  |> cache.run
+  |> press_buttons1([#(0, 3)], set.new())
   |> set.to_list
   |> int.sum
 }
