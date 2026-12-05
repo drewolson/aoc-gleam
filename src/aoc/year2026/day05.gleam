@@ -87,19 +87,7 @@ fn press_button(button: Button, i: Int) -> Int {
       string.replace(i_s, a_s, b_s) |> int.parse |> results.assert_ok
     }
     Oct -> i |> int.to_base8 |> int.parse |> results.assert_ok
-    Bksp -> {
-      let digits =
-        i |> int.to_string |> string.split("") |> list.reverse |> list.drop(1)
-      case digits {
-        [] -> 0
-        ds ->
-          ds
-          |> list.reverse
-          |> string.join("")
-          |> int.parse
-          |> results.assert_ok
-      }
-    }
+    Bksp -> i / 10
   }
 }
 
