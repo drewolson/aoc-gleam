@@ -2,6 +2,7 @@ import aoc/year2026/day01
 import aoc/year2026/day02
 import aoc/year2026/day03
 import aoc/year2026/day04
+import aoc/year2026/day05
 import gleam/string
 
 pub fn run(input: String, day: Int, part: Int) -> String {
@@ -13,7 +14,8 @@ pub fn run(input: String, day: Int, part: Int) -> String {
     3, 1 -> input |> day03.part1 |> string.inspect
     3, 2 -> input |> day03.part2 |> string.inspect
     4, 1 -> input |> day04.part1 |> string.inspect
-    4, 2 -> input |> day04.part2 |> string.inspect
+    5, 1 -> input |> day05.part1 |> string.inspect
+    5, 2 -> input |> day05.part2 |> string.inspect
     _, _ ->
       "Unknown day and part for 2026: day "
       <> string.inspect(day)

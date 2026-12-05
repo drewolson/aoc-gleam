@@ -26,3 +26,8 @@ pub fn go(str: String, p: Parser(a)) -> a {
   let assert Ok(parsed) = pears.parse_string(str, p)
   parsed.value
 }
+
+pub fn go_all(str: String, p: Parser(a)) -> a {
+  let assert Ok(value) = pears.parse_string_all(str, p)
+  value
+}
