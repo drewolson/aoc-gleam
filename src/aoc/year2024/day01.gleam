@@ -1,4 +1,4 @@
-import aoc/util/str
+import aoc/util/strings
 import gleam/dict
 import gleam/int
 import gleam/list
@@ -7,8 +7,8 @@ import gleam/result
 pub fn part1(input: String) -> Int {
   let assert [a, b] =
     input
-    |> str.lines
-    |> list.map(str.nums)
+    |> strings.lines
+    |> list.map(strings.nums)
     |> list.transpose
     |> list.map(list.sort(_, int.compare))
 
@@ -20,8 +20,8 @@ pub fn part1(input: String) -> Int {
 pub fn part2(input: String) -> Int {
   let assert [a, b] =
     input
-    |> str.lines
-    |> list.map(str.nums)
+    |> strings.lines
+    |> list.map(strings.nums)
     |> list.transpose
 
   let map = list.group(b, fn(a) { a })

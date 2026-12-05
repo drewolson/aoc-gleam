@@ -1,4 +1,4 @@
-import aoc/util/str
+import aoc/util/strings
 import gleam/int
 import gleam/list
 import gleam/result
@@ -20,7 +20,7 @@ fn next_val(l: List(Int)) -> Int {
 
 pub fn part1(input: String) -> Int {
   input
-  |> str.lines
+  |> strings.lines
   |> list.map(fn(l) {
     l |> string.split(on: " ") |> list.filter_map(int.parse) |> next_val
   })
@@ -29,7 +29,7 @@ pub fn part1(input: String) -> Int {
 
 pub fn part2(input: String) -> Int {
   input
-  |> str.lines
+  |> strings.lines
   |> list.map(fn(l) {
     l
     |> string.split(on: " ")

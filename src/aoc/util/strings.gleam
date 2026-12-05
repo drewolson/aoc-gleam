@@ -1,11 +1,11 @@
-import aoc/util/re
+import aoc/util/regexps
 import gleam/int
 import gleam/list
 import gleam/regexp.{type Regexp}
 import gleam/string
 
 fn whitespace() -> Regexp {
-  re.from_string("\\s+")
+  regexps.from_string("\\s+")
 }
 
 pub fn lines(str: String) -> List(String) {

@@ -1,5 +1,5 @@
-import aoc/util/re
-import aoc/util/str
+import aoc/util/regexps
+import aoc/util/strings
 import gleam/dict.{type Dict}
 import gleam/int
 import gleam/list
@@ -23,7 +23,7 @@ fn int_map() -> Dict(String, String) {
 }
 
 fn to_digit(line: String) -> Result(Int, Nil) {
-  let re = re.from_string("[0-9]")
+  let re = regexps.from_string("[0-9]")
   let f_match = regexp.scan(re, line)
   let b_match = regexp.scan(re, string.reverse(line))
 
@@ -44,8 +44,8 @@ fn to_digit2(line: String) -> Result(Int, Nil) {
     int_map()
     |> dict.keys()
     |> string.join("|")
-  let re_f = re.from_string("[0-9]|" <> words)
-  let re_b = re.from_string("[0-9]|" <> string.reverse(words))
+  let re_f = regexps.from_string("[0-9]|" <> words)
+  let re_b = regexps.from_string("[0-9]|" <> string.reverse(words))
   let f_match = regexp.scan(re_f, line)
   let b_match = regexp.scan(re_b, string.reverse(line))
 
@@ -61,14 +61,14 @@ fn to_digit2(line: String) -> Result(Int, Nil) {
 
 pub fn part1(input: String) -> Int {
   input
-  |> str.lines
+  |> strings.lines
   |> list.filter_map(to_digit)
   |> int.sum
 }
 
 pub fn part2(input: String) -> Int {
   input
-  |> str.lines
+  |> strings.lines
   |> list.filter_map(to_digit2)
   |> int.sum
 }

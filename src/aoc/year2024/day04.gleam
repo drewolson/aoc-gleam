@@ -1,5 +1,5 @@
-import aoc/util/li
-import aoc/util/str
+import aoc/util/lists
+import aoc/util/strings
 import gleam/dict.{type Dict}
 import gleam/list
 import gleam/string
@@ -12,7 +12,7 @@ type Grid =
 
 fn parse(input: String) -> Grid {
   input
-  |> str.lines
+  |> strings.lines
   |> list.index_map(fn(l, y) {
     l
     |> string.to_graphemes
@@ -31,7 +31,7 @@ fn find_keys(grid: Grid, val: String) -> List(Coord) {
 fn rays(grid: Grid, c: Coord) -> List(String) {
   let #(x, y) = c
 
-  li.range(1, 3)
+  lists.range(1, 3)
   |> list.map(fn(i) {
     [
       #(x + i, y),

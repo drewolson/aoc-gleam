@@ -1,4 +1,4 @@
-import aoc/util/li
+import aoc/util/lists
 import gleam/int
 import gleam/list
 import gleam/result
@@ -35,7 +35,7 @@ fn min_count(barcode: String) -> Int {
   let b = string.split(barcode, "")
   let l = list.length(b)
 
-  li.range(1, l)
+  lists.range(1, l)
   |> list.find(fn(i) { is_matching(i, list.take(b, i), list.drop(b, i)) })
   |> result.unwrap(-1)
 }

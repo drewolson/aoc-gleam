@@ -1,7 +1,7 @@
 import aoc/util/cache.{type Cache}
 import aoc/util/ints
 import aoc/util/state
-import aoc/util/str
+import aoc/util/strings
 import gleam/int
 import gleam/list
 import gleam/result
@@ -51,12 +51,12 @@ fn blink(stones: List(Int), n: Int) -> Int {
 
 pub fn part1(input: String) -> Int {
   input
-  |> str.nums
+  |> strings.nums
   |> blink(25)
 }
 
 pub fn part2(input: String) -> Int {
   input
-  |> str.nums
+  |> strings.nums
   |> blink(75)
 }

@@ -1,4 +1,4 @@
-import aoc/util/str
+import aoc/util/strings
 import gleam/dict.{type Dict}
 import gleam/list
 import gleam/result
@@ -23,7 +23,7 @@ type Guard =
 
 fn parse(input: String) -> Grid {
   input
-  |> str.lines
+  |> strings.lines
   |> list.index_map(fn(l, y) {
     l
     |> string.to_graphemes

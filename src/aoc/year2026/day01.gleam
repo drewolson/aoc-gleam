@@ -1,4 +1,4 @@
-import aoc/util/li
+import aoc/util/lists
 import gleam/dict
 import gleam/int
 import gleam/list
@@ -9,7 +9,7 @@ fn solve(input: String, f: fn(#(Int, Int), #(Int, Int)) -> Order) -> Int {
   input
   |> string.split("\n")
   |> list.filter_map(int.parse)
-  |> li.counts
+  |> lists.counts
   |> dict.to_list
   |> list.sort(f)
   |> list.take(3)

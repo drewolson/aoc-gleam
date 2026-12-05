@@ -1,4 +1,4 @@
-import aoc/util/str
+import aoc/util/strings
 import gleam/dict.{type Dict}
 import gleam/list
 import gleam/result
@@ -22,7 +22,7 @@ type Dir {
 
 fn make_grid(str: String, f: Expander) -> Grid {
   str
-  |> str.lines
+  |> strings.lines
   |> list.index_map(fn(l, y) {
     l
     |> string.to_graphemes
@@ -37,7 +37,7 @@ fn parse(input: String, f: Expander) -> #(Grid, List(Dir)) {
   let assert Ok(#(a, b)) = string.split_once(input, "\n\n")
   let dirs =
     b
-    |> str.lines
+    |> strings.lines
     |> list.flat_map(fn(l) { string.to_graphemes(l) })
     |> list.filter_map(fn(c) {
       case c {

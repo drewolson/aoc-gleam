@@ -1,4 +1,4 @@
-import aoc/util/str
+import aoc/util/strings
 import gleam/list
 import gleam/yielder.{type Yielder}
 
@@ -24,14 +24,14 @@ fn perms(l: List(Int)) -> Yielder(List(Int)) {
 
 pub fn part1(input: String) -> Int {
   input
-  |> str.lines
-  |> list.map(str.nums)
+  |> strings.lines
+  |> list.map(strings.nums)
   |> list.count(safe)
 }
 
 pub fn part2(input: String) -> Int {
   input
-  |> str.lines
-  |> list.map(str.nums)
+  |> strings.lines
+  |> list.map(strings.nums)
   |> list.count(fn(l) { l |> perms |> yielder.any(safe) })
 }

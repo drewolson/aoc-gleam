@@ -1,5 +1,5 @@
-import aoc/util/li
-import aoc/util/str
+import aoc/util/lists
+import aoc/util/strings
 import gleam/dict.{type Dict}
 import gleam/list
 import gleam/result
@@ -14,7 +14,7 @@ type Grid =
 
 fn make_grid(str: String) -> Grid {
   str
-  |> str.lines
+  |> strings.lines
   |> list.index_map(fn(l, y) {
     l
     |> string.to_graphemes
@@ -26,7 +26,7 @@ fn make_grid(str: String) -> Grid {
 
 pub fn expand(input: String) -> String {
   input
-  |> str.lines
+  |> strings.lines
   |> list.flat_map(fn(l) {
     let new_l =
       l
@@ -92,7 +92,7 @@ fn corners(set: Set(Coord)) -> Int {
   let perimeter_counts =
     set
     |> perimeter_coords
-    |> li.counts
+    |> lists.counts
 
   set
   |> set.fold(set.new(), fn(s, c) {

@@ -1,6 +1,6 @@
-import aoc/util/li
+import aoc/util/lists
 import aoc/util/state.{type State} as s
-import aoc/util/str
+import aoc/util/strings
 import gleam/dict.{type Dict}
 import gleam/int
 import gleam/list
@@ -14,7 +14,7 @@ type Cache =
 
 fn parse(input: String) -> Grid {
   input
-  |> str.lines
+  |> strings.lines
   |> list.map(string.to_graphemes)
   |> rotate
 }
@@ -55,7 +55,7 @@ fn load(l: List(String)) -> Int {
 }
 
 fn cycle(grid: Grid) -> Grid {
-  li.range(0, 3)
+  lists.range(0, 3)
   |> list.fold(grid, fn(grid, _) { grid |> tilt |> rotate })
 }
 

@@ -1,4 +1,4 @@
-import aoc/util/str
+import aoc/util/strings
 import gleam/dict.{type Dict}
 import gleam/function
 import gleam/int
@@ -14,7 +14,7 @@ type Grid =
 
 fn make_grid(str: String) -> Grid {
   str
-  |> str.lines
+  |> strings.lines
   |> list.index_map(fn(l, y) {
     l
     |> string.to_graphemes
