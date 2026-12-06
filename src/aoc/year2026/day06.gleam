@@ -41,41 +41,18 @@ fn p_insts() -> Parser(List(Inst)) {
   c.sep_end_by1(p_inst(), ch.newline())
 }
 
-fn shrink(g: Graph) -> Graph {
-  let edges =
-    g
-    |> dict.filter(fn(_, v) { list.length(v) == 2 || list.length(v) == 3 })
-    |> dict.keys
-    |> set.from_list
-
-  g
-  |> dict.filter(fn(k, _) { !set.contains(edges, k) })
-  |> dict.map_values(fn(_, v) {
-    list.filter(v, fn(i) { !set.contains(edges, i) })
-  })
-}
-
-fn solve(g: Graph) -> Int {
-  case dict.keys(g) {
-    [k] -> k
-    _ -> g |> shrink |> solve
-  }
-}
-
 fn flood(g: Graph, grid: Grid) -> Grid {
   case dict.is_empty(g) {
     True -> grid
     False -> {
       let values = grid |> dict.values |> set.from_list
-      let matches =
+      let grid =
         g
         |> dict.map_values(fn(_, v) {
           list.filter_map(v, fn(i) { dict.get(grid, i) })
         })
-        |> dict.filter(fn(k, v) { v != [] && !dict.has_key(grid, k) })
-
-      let grid =
-        dict.fold(matches, grid, fn(acc, k, v) {
+        |> dict.filter(fn(_, v) { v != [] })
+        |> dict.fold(grid, fn(acc, k, v) {
           case v {
             [#(x1, y1), #(x2, y2)] ->
               dict.insert(acc, k, #(int.max(x1, x2), int.max(y1, y2)))
@@ -101,18 +78,6 @@ fn flood(g: Graph, grid: Grid) -> Grid {
   }
 }
 
-fn shift(grid: Grid, keys: Grid) -> Grid {
-  let assert Ok(#(x, y)) = dict.get(grid, 1)
-  let assert Ok(#(gx, gy)) = dict.get(keys, 1)
-  let dx = gx - x
-  let dy = gy - y
-
-  dict.map_values(grid, fn(_, v) {
-    let #(x, y) = v
-    #(x + dx, y + dy)
-  })
-}
-
 fn fill(g: Graph, origin: Int) -> List(Grid) {
   let assert Ok([a, b]) = dict.get(g, origin)
 
@@ -132,6 +97,18 @@ fn fill(g: Graph, origin: Int) -> List(Grid) {
   let g = dict.filter(g, fn(k, _) { k != origin && k != a && k != b })
 
   [grid1, grid2] |> list.map(fn(grid) { flood(g, grid) })
+}
+
+fn shift(grid: Grid, keys: Grid) -> Grid {
+  let assert Ok(#(x, y)) = dict.get(grid, 1)
+  let assert Ok(#(gx, gy)) = dict.get(keys, 1)
+  let dx = gx - x
+  let dy = gy - y
+
+  dict.map_values(grid, fn(_, v) {
+    let #(x, y) = v
+    #(x + dx, y + dy)
+  })
 }
 
 fn matches(grid: Grid, keys: Grid) -> Bool {
@@ -155,7 +132,27 @@ fn solve2(g: Graph, keys: Grid, goal: Int) -> #(Int, Int) {
   |> results.assert_ok
 }
 
-pub fn part1(input: String) -> Int {
+fn solve(g: Graph) -> Int {
+  case dict.keys(g) {
+    [k] -> k
+    _ -> {
+      let edges =
+        g
+        |> dict.filter(fn(_, v) { list.length(v) == 2 || list.length(v) == 3 })
+        |> dict.keys
+        |> set.from_list
+
+      g
+      |> dict.filter(fn(k, _) { !set.contains(edges, k) })
+      |> dict.map_values(fn(_, v) {
+        list.filter(v, fn(i) { !set.contains(edges, i) })
+      })
+      |> solve
+    }
+  }
+}
+
+fn make_graph(input: String) -> Graph {
   input
   |> parser.go_all(p_insts())
   |> list.fold(dict.new(), fn(acc, inst) {
@@ -163,16 +160,16 @@ pub fn part1(input: String) -> Int {
     let acc = upsert(acc, s, es)
     list.fold(es, acc, fn(acc, e) { upsert(acc, e, [s]) })
   })
+}
+
+pub fn part1(input: String) -> Int {
+  input
+  |> make_graph
   |> solve
 }
 
 pub fn part2(input: String, keys: Grid, goal: Int) -> #(Int, Int) {
   input
-  |> parser.go_all(p_insts())
-  |> list.fold(dict.new(), fn(acc, inst) {
-    let #(s, es) = inst
-    let acc = upsert(acc, s, es)
-    list.fold(es, acc, fn(acc, e) { upsert(acc, e, [s]) })
-  })
+  |> make_graph
   |> solve2(keys, goal)
 }
