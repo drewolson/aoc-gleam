@@ -3,6 +3,8 @@ import aoc/year2026/day02
 import aoc/year2026/day03
 import aoc/year2026/day04
 import aoc/year2026/day05
+import aoc/year2026/day06
+import gleam/dict
 import gleam/string
 
 pub fn run(input: String, day: Int, part: Int) -> String {
@@ -16,6 +18,12 @@ pub fn run(input: String, day: Int, part: Int) -> String {
     4, 1 -> input |> day04.part1 |> string.inspect
     5, 1 -> input |> day05.part1 |> string.inspect
     5, 2 -> input |> day05.part2 |> string.inspect
+    6, 1 -> input |> day06.part1 |> string.inspect
+    6, 2 -> {
+      let keys =
+        dict.from_list([#(1, #(47, 30)), #(2, #(29, 59)), #(3, #(56, 35))])
+      input |> day06.part2(keys, 2026) |> string.inspect
+    }
     _, _ ->
       "Unknown day and part for 2026: day "
       <> string.inspect(day)
