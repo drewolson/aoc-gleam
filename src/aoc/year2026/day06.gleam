@@ -70,19 +70,19 @@ fn flood(g: Graph, grid: Grid) -> Grid {
       let matches =
         g
         |> dict.map_values(fn(_, v) {
-          v |> list.filter_map(fn(i) { dict.get(grid, i) })
+          list.filter_map(v, fn(i) { dict.get(grid, i) })
         })
         |> dict.filter(fn(k, v) { v != [] && !dict.has_key(grid, k) })
 
       let grid =
-        matches
-        |> dict.fold(grid, fn(acc, k, v) {
+        dict.fold(matches, grid, fn(acc, k, v) {
           case v {
             [#(x1, y1), #(x2, y2)] ->
               dict.insert(acc, k, #(int.max(x1, x2), int.max(y1, y2)))
             [#(x, y)] -> {
               let a = set.contains(values, #(x + 1, y))
               let b = set.contains(values, #(x, y + 1))
+
               case a, b {
                 True, False -> dict.insert(acc, k, #(x, y + 1))
                 False, True -> dict.insert(acc, k, #(x + 1, y))
@@ -144,19 +144,15 @@ fn matches(grid: Grid, keys: Grid) -> Bool {
 }
 
 fn solve2(g: Graph, keys: Grid, goal: Int) -> #(Int, Int) {
-  let corners =
-    g
-    |> dict.filter(fn(_, v) { list.length(v) == 2 })
-    |> dict.keys
-
-  let grid =
-    corners
-    |> list.flat_map(fn(c) { fill(g, c) })
-    |> list.map(fn(g) { shift(g, keys) })
-    |> list.find(fn(g) { matches(g, keys) })
-    |> results.assert_ok
-
-  grid |> dict.get(goal) |> results.assert_ok
+  g
+  |> dict.filter(fn(_, v) { list.length(v) == 2 })
+  |> dict.keys
+  |> list.flat_map(fn(c) { fill(g, c) })
+  |> list.map(fn(g) { shift(g, keys) })
+  |> list.find(fn(g) { matches(g, keys) })
+  |> results.assert_ok
+  |> dict.get(goal)
+  |> results.assert_ok
 }
 
 pub fn part1(input: String) -> Int {
