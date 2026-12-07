@@ -1,26 +1,31 @@
 import aoc/util/results
+import gleam/string
 import pears
-import pears/chars
-import pears/combinators
+import pears/chars as ch
+import pears/combinators as c
 
 pub type Parser(a) =
   pears.Parser(String, a)
 
+pub fn letters() -> Parser(String) {
+  c.many0(ch.letter()) |> c.map(fn(ls) { string.join(ls, "") })
+}
+
 pub fn drop(p: Parser(a), f: fn() -> Parser(b)) -> Parser(b) {
-  combinators.skip_then(p, combinators.lazy(f))
+  c.skip_then(p, c.lazy(f))
 }
 
 pub fn signed_int() -> Parser(Int) {
-  use mult <- combinators.then(
-    combinators.choice([
-      chars.string("+") |> combinators.replace(1),
-      chars.string("-") |> combinators.replace(-1),
-      combinators.succeed(1),
+  use mult <- c.then(
+    c.choice([
+      ch.string("+") |> c.replace(1),
+      ch.string("-") |> c.replace(-1),
+      c.succeed(1),
     ]),
   )
-  use i <- combinators.then(chars.natural())
+  use i <- c.then(ch.natural())
 
-  combinators.succeed(mult * i)
+  c.succeed(mult * i)
 }
 
 pub fn go(str: String, p: Parser(a)) -> a {
